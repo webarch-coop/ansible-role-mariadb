@@ -29,7 +29,8 @@
         that:
           - mariadb_cnf_file_path.stat.exists | bool
         quiet: "{% if ansible_verbosity == 0 %}true{% else %}false{% endif %}"
-        fail_msg: "The file {{ mariadb_cnf.path }} need to exist before it can be edited, to create it set the state to `present` or `templated`."
+        fail_msg: >-
+          The file {{ mariadb_cnf.path }} need to exist before it can be edited, to create it set the state to `present` or `templated`.
       when: mariadb_cnf.state == "edited"
 
     - name: "MariaDB configuration file absent {{ mariadb_cnf.path }}"
@@ -92,14 +93,18 @@
 
             - name: "Debug the base64 decoded the existing MariaDB configuration file variables for {{ mariadb_cnf.path }}"
               ansible.builtin.debug:
-                msg: "{{ mariadb_cnf_file_b64encoded['content'] | ansible.builtin.b64decode | string }}"
+                msg: "{{ mariadb_cnf_file_b64encoded['content'] | ansible.builtin.b64decode | ansible.builtin.string }}"
                 verbosity: "{% if ansible_check_mode | bool %}2{% else %}3{% endif %}"
               tags:
                 - debug
 
             - name: "Set a fact for the existing MariaDB configuration file variables for {{ mariadb_cnf.path }}"
               ansible.builtin.set_fact:
-                mariadb_cnf_file_existing_vars: "{{ mariadb_cnf_file_b64encoded['content'] | ansible.builtin.b64decode | string | community.general.jc('ini') }}"
+                mariadb_cnf_file_existing_vars: >-
+                  {{ mariadb_cnf_file_b64encoded['content']
+                  | ansible.builtin.b64decode
+                  | ansible.builtin.string
+                  | community.general.jc('ini') }}
 
             - name: "Debug the existing MariaDB configuration file variables for {{ mariadb_cnf.path }}"
               ansible.builtin.debug:
