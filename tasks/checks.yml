@@ -112,7 +112,7 @@
           tags:
             - debug
 
-        - name: "Check that the first section name in /etc/mysql/mariadb.conf.d/50-server.cnf matches that in mariadb_config"
+        - name: "Check that the first section name in /etc/mysql/mariadb.conf.d/50-server.cnf matches that in mariadb_config"  # noqa: jinja[spacing]
           ansible.builtin.assert:
             that:
               - (((mariadb_config | community.general.json_query(mariadb_jpq.server_conf)).keys())[0]) is ansible.builtin.defined
@@ -130,7 +130,7 @@
               {%- endif -%}
           when: mariadb_server_cnf.keys() | ansible.builtin.length >= 1
 
-        - name: "Check that the second section name in /etc/mysql/mariadb.conf.d/50-server.cnf match that in mariadb_config"
+        - name: "Check that the second section name in /etc/mysql/mariadb.conf.d/50-server.cnf match that in mariadb_config"  # noqa: jinja[spacing]
           ansible.builtin.assert:
             that:
               - (((mariadb_config | community.general.json_query(mariadb_jpq.server_conf)).keys())[1]) is ansible.builtin.defined
@@ -148,7 +148,7 @@
               {%- endif -%}
           when: mariadb_server_cnf.keys() | ansible.builtin.length >= 2
 
-        - name: "Check that the third section name in /etc/mysql/mariadb.conf.d/50-server.cnf match that in mariadb_config"
+        - name: "Check that the third section name in /etc/mysql/mariadb.conf.d/50-server.cnf match that in mariadb_config"  # noqa: jinja[spacing]
           ansible.builtin.assert:
             that:
               - (((mariadb_config | community.general.json_query(mariadb_jpq.server_conf)).keys())[2]) is ansible.builtin.defined
@@ -166,7 +166,7 @@
               {%- endif -%}
           when: mariadb_server_cnf.keys() | ansible.builtin.length >= 3
 
-        - name: "Check that the fourth section name in /etc/mysql/mariadb.conf.d/50-server.cnf match that in mariadb_config"
+        - name: "Check that the fourth section name in /etc/mysql/mariadb.conf.d/50-server.cnf match that in mariadb_config"  # noqa: jinja[spacing]
           ansible.builtin.assert:
             that:
               - (((mariadb_config | community.general.json_query(mariadb_jpq.server_conf)).keys())[3]) is ansible.builtin.defined
@@ -184,7 +184,7 @@
               {%- endif -%}
           when: mariadb_server_cnf.keys() | ansible.builtin.length >= 4
 
-        - name: "Check that the fifth section name in /etc/mysql/mariadb.conf.d/50-server.cnf match that in mariadb_config"
+        - name: "Check that the fifth section name in /etc/mysql/mariadb.conf.d/50-server.cnf match that in mariadb_config"  # noqa: jinja[spacing]
           ansible.builtin.assert:
             that:
               - (((mariadb_config | community.general.json_query(mariadb_jpq.server_conf)).keys())[4]) is ansible.builtin.defined
@@ -202,7 +202,7 @@
               {%- endif -%}
           when: mariadb_server_cnf.keys() | ansible.builtin.length >= 5
 
-        - name: "Check that the sixth section name in /etc/mysql/mariadb.conf.d/50-server.cnf match that in mariadb_config"
+        - name: "Check that the sixth section name in /etc/mysql/mariadb.conf.d/50-server.cnf match that in mariadb_config"  # noqa: jinja[spacing]
           ansible.builtin.assert:
             that:
               - (((mariadb_config | community.general.json_query(mariadb_jpq.server_conf)).keys())[5]) is ansible.builtin.defined
@@ -220,7 +220,7 @@
               {%- endif -%}
           when: mariadb_server_cnf.keys() | ansible.builtin.length >= 6
 
-        - name: "Check that the seventh section name in /etc/mysql/mariadb.conf.d/50-server.cnf match that in mariadb_config"
+        - name: "Check that the seventh section name in /etc/mysql/mariadb.conf.d/50-server.cnf match that in mariadb_config"  # noqa: jinja[spacing]
           ansible.builtin.assert:
             that:
               - (((mariadb_config | community.general.json_query(mariadb_jpq.server_conf)).keys())[6]) is ansible.builtin.defined
@@ -383,6 +383,32 @@
       when:
         - mariadb_systemd_file_path | community.general.json_query('mariadb_jpq.systemd_path') is defined
         - mariadb_systemd_file_path | community.general.json_query('mariadb_jpq.systemd_path') != []
+
+    - name: Debug MariaDB config file sections  # noqa: jinja[spacing]
+      ansible.builtin.debug:
+        msg: "{{ mariadb_config_file_conf | ansible.builtin.dict2items }}"
+        verbosity: "{% if ansible_check_mode | bool %}2{% else %}3{% endif %}"
+      loop: "{{ mariadb_config | community.general.json_query('[].conf') }}"
+      loop_control:
+        loop_var: mariadb_config_file_conf
+        label: >-
+          {{ mariadb_config_file_conf
+          | ansible.builtin.dict2items
+          | community.general.json_query('[].key')
+          | ansible.builtin.join( ' ') }}
+      tags:
+        - debug
+
+    - name: Check that MariaDB config file sections  # noqa: jinja[spacing]
+      ansible.builtin.include_tasks: conf_checks.yml
+      loop: "{{ mariadb_config | community.general.json_query('[].conf') }}"
+      loop_control:
+        loop_var: mariadb_config_file_conf
+        label: >-
+          {{ mariadb_config_file_conf
+          | ansible.builtin.dict2items
+          | community.general.json_query('[].key')
+          | ansible.builtin.join( ' ') }}
 
     - name: Query the MariaDB databases, users and version using a socket
       ansible.mariadb.mariadb_info:

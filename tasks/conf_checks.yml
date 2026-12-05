@@ -1,0 +1,52 @@
+# Copyright 2018-2026 Chris Croome
+#
+# This file is part of the Webarchitects MariaDB Ansible role.
+#
+# The Webarchitects MariaDB Ansible role is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.
+#
+# The Webarchitects MariaDB Ansible role is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along with the Webarchitects MariaDB Ansible role. If not, see <https://www.gnu.org/licenses/>.
+---
+- name: MariaDB conf file config checks
+  block:
+
+    - name: Debug MariaDB config file sections
+      ansible.builtin.debug:
+        var: mariadb_config_file_conf
+        verbosity: "{% if ansible_check_mode | bool %}2{% else %}3{% endif %}"
+      tags:
+        - debug
+
+    - name: Debug MariaDB config file sections in a loop
+      ansible.builtin.debug:
+        var: mariadb_config_file_conf_section
+        verbosity: "{% if ansible_check_mode | bool %}1{% else %}2{% endif %}"
+      loop: "{{ mariadb_config_file_conf | ansible.builtin.dict2items }}"
+      loop_control:
+        loop_var: mariadb_config_file_conf_section
+        label: "{{ mariadb_config_file_conf_section.key }}"
+      tags:
+        - debug
+
+    - name: Check MariaDB config file sections are not null
+      ansible.builtin.assert:
+        that:
+          - mariadb_config_file_conf_section.value | ansible.builtin.type_debug == "dict"
+          - mariadb_config_file_conf_section.value | ansible.builtin.type_debug != "NoneType"
+        quiet: "{% if ansible_verbosity < 3 %}true{% else %}false{% endif %}"
+        fail_msg: >-
+          The MariaDB config file section {{ mariadb_config_file_conf_section.key }} should be set to
+          {{ mariadb_config_file_conf_section.key }}: {}
+          if no edits are to be made, not
+          {{ mariadb_config_file_conf_section.key }}:
+      loop: "{{ mariadb_config_file_conf | ansible.builtin.dict2items }}"
+      loop_control:
+        loop_var: mariadb_config_file_conf_section
+        label: "{{ mariadb_config_file_conf_section.key }}"
+
+  tags:
+    - mariadb
+    - mariadb_checks
+    - mariadb_info
+...

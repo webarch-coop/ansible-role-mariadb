@@ -243,7 +243,7 @@
         - name: Source MySQLTuner install using git
           block:
 
-            - name: Set a fact for the git version required
+            - name: Set a fact for the git version required  # noqa: jinja[spacing]
               ansible.builtin.set_fact:
                 mariadb_mysqltuner_git_version: >-
                   {%- if mariadb_mysqltuner_version_required == 'master' -%}
