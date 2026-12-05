@@ -62,7 +62,7 @@
             label: "{{ mariadb_cnf_section.key }}"
           when:
             - mariadb_cnf_section.keys() | length != 0
-            - mariadb_cnf_section.value | ansible.builtin.flatten | ansible.builtin.type_debug != NoneType
+            - mariadb_cnf_section.value | ansible.builtin.flatten | ansible.builtin.type_debug != "NoneType"
           tags:
             - debug
 
@@ -80,7 +80,7 @@
             label: "{{ mariadb_cnf_section.key }}"
           when:
             - mariadb_cnf_section.keys() | length != 0
-            - mariadb_cnf_section.value | ansible.builtin.flatten | ansible.builtin.type_debug != NoneType
+            - mariadb_cnf_section.value | ansible.builtin.flatten | ansible.builtin.type_debug != "NoneType"
 
         - name: Read the existing file when it exists
           block:
