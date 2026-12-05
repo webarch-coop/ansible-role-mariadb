@@ -48,7 +48,21 @@
         - name: "Debug the proposed MariaDB configuration variables for the file {{ mariadb_cnf.path }}"
           ansible.builtin.debug:
             var: mariadb_cnf.conf
-            verbosity: "{% if ansible_check_mode | bool %}1{% else %}2{% endif %}"
+            # verbosity: "{% if ansible_check_mode | bool %}1{% else %}2{% endif %}"
+          tags:
+            - debug
+
+        - name: "Debug the MariaDB configuration file variables for {{ mariadb_cnf.path }}"
+          ansible.builtin.debug:
+            var: mariadb_cnf_section.value
+            # verbosity: "{% if ansible_check_mode | bool %}1{% else %}2{% endif %}"
+          loop: "{{ mariadb_cnf.conf | ansible.builtin.dict2items }}"
+          loop_control:
+            loop_var: mariadb_cnf_section
+            label: "{{ mariadb_cnf_section.key }}"
+          when:
+            - mariadb_cnf_section.keys() | length != 0
+            - mariadb_cnf_section.value | ansible.builtin.flatten | ansible.builtin.type_debug != NoneType
           tags:
             - debug
 
@@ -57,12 +71,16 @@
             that:
               - mariadb_cnf_section.value | ansible.builtin.flatten | select('regex', '-') == []
             quiet: "{% if ansible_verbosity == 0 %}true{% else %}false{% endif %}"
-            fail_msg: "Although dashes or underscores can be used for MariaDB configuration variables this role only suppports the use of underscores for the {{ mariadb_cnf.path }} file."
+            fail_msg: >-
+              Although dashes or underscores can be used for MariaDB configuration variables this role only suppports the use of
+              underscores for the {{ mariadb_cnf.path }} file.
           loop: "{{ mariadb_cnf.conf | ansible.builtin.dict2items }}"
           loop_control:
             loop_var: mariadb_cnf_section
             label: "{{ mariadb_cnf_section.key }}"
-          when: mariadb_cnf_section.keys() | length != 0
+          when:
+            - mariadb_cnf_section.keys() | length != 0
+            - mariadb_cnf_section.value | ansible.builtin.flatten | ansible.builtin.type_debug != NoneType
 
         - name: Read the existing file when it exists
           block:
