@@ -49,20 +49,21 @@
         - name: "Debug the proposed MariaDB configuration variables for the file {{ mariadb_cnf.path }}"
           ansible.builtin.debug:
             var: mariadb_cnf.conf
-            # verbosity: "{% if ansible_check_mode | bool %}1{% else %}2{% endif %}"
+            verbosity: "{% if ansible_check_mode | bool %}1{% else %}2{% endif %}"
           tags:
             - debug
 
         - name: "Debug the MariaDB configuration file variables for {{ mariadb_cnf.path }}"
           ansible.builtin.debug:
             var: mariadb_cnf_section.value
-            # verbosity: "{% if ansible_check_mode | bool %}1{% else %}2{% endif %}"
+            verbosity: "{% if ansible_check_mode | bool %}1{% else %}2{% endif %}"
           loop: "{{ mariadb_cnf.conf | ansible.builtin.dict2items }}"
           loop_control:
             loop_var: mariadb_cnf_section
             label: "{{ mariadb_cnf_section.key }}"
           when:
             - mariadb_cnf_section.keys() | length != 0
+            - mariadb_cnf_section.key | ansible.builtin.type_debug == "dict"
             - mariadb_cnf_section.value | ansible.builtin.flatten | ansible.builtin.type_debug != "NoneType"
           tags:
             - debug
@@ -81,6 +82,7 @@
             label: "{{ mariadb_cnf_section.key }}"
           when:
             - mariadb_cnf_section.keys() | length != 0
+            - mariadb_cnf_section.key | ansible.builtin.type_debug == "dict"
             - mariadb_cnf_section.value | ansible.builtin.flatten | ansible.builtin.type_debug != "NoneType"
 
         - name: Read the existing file when it exists
