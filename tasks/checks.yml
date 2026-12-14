@@ -125,9 +125,17 @@
               this should match the first section in mariadb_config,
               {% if ((mariadb_config | community.general.json_query(mariadb_jpq.server_conf)).keys()) | ansible.builtin.length >= 1 -%}
               but that contains {{ (((mariadb_config | community.general.json_query(mariadb_jpq.server_conf)).keys())[0]) }}.
-              {% else -%}
+              {% else %}
               but that is not defined.
-              {%- endif -%}
+              {%- endif %}
+              The section names required in the Ansible configuration are
+              {{ mariadb_server_cnf.keys()
+              | ansible.builtin.map('ansible.builtin.regex_replace', '^', mariadb_start)
+              | ansible.builtin.map('ansible.builtin.regex_replace', '$', mariadb_end)
+              | ansible.builtin.join(' ') }}
+          vars:
+            mariadb_start: '['
+            mariadb_end: ']'
           when: mariadb_server_cnf.keys() | ansible.builtin.length >= 1
 
         - name: "Check that the second section name in /etc/mysql/mariadb.conf.d/50-server.cnf match that in mariadb_config"  # noqa: jinja[spacing]
