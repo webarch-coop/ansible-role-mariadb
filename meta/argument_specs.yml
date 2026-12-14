@@ -133,6 +133,14 @@ argument_specs:
           - SHOW VIEW
           - TRIGGER
           - UPDATE
+      mariadb_section_start:
+        type: str
+        required: true
+        description: Opening square bracket at start of section name.
+      mariadb_section_end:
+        type: str
+        required: true
+        description: Closing square bracket at end of section name.
       mariadb_socket:
         type: str
         required: true

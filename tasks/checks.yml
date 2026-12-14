@@ -130,12 +130,9 @@
               {%- endif %}
               The section names required in the Ansible configuration are
               {{ mariadb_server_cnf.keys()
-              | ansible.builtin.map('ansible.builtin.regex_replace', '^', mariadb_start)
-              | ansible.builtin.map('ansible.builtin.regex_replace', '$', mariadb_end)
+              | ansible.builtin.map('ansible.builtin.regex_replace', '^', mariadb_section_start)
+              | ansible.builtin.map('ansible.builtin.regex_replace', '$', mariadb_section_end)
               | ansible.builtin.join(' ') }}
-          vars:
-            mariadb_start: '['
-            mariadb_end: ']'
           when: mariadb_server_cnf.keys() | ansible.builtin.length >= 1
 
         - name: "Check that the second section name in /etc/mysql/mariadb.conf.d/50-server.cnf match that in mariadb_config"  # noqa: jinja[spacing]
@@ -154,6 +151,11 @@
               {% else -%}
               but that is not defined.
               {%- endif -%}
+              The section names required in the Ansible configuration are
+              {{ mariadb_server_cnf.keys()
+              | ansible.builtin.map('ansible.builtin.regex_replace', '^', mariadb_section_start)
+              | ansible.builtin.map('ansible.builtin.regex_replace', '$', mariadb_section_end)
+              | ansible.builtin.join(' ') }}
           when: mariadb_server_cnf.keys() | ansible.builtin.length >= 2
 
         - name: "Check that the third section name in /etc/mysql/mariadb.conf.d/50-server.cnf match that in mariadb_config"  # noqa: jinja[spacing]
@@ -172,6 +174,11 @@
               {% else -%}
               but that is not defined.
               {%- endif -%}
+              The section names required in the Ansible configuration are
+              {{ mariadb_server_cnf.keys()
+              | ansible.builtin.map('ansible.builtin.regex_replace', '^', mariadb_section_start)
+              | ansible.builtin.map('ansible.builtin.regex_replace', '$', mariadb_section_end)
+              | ansible.builtin.join(' ') }}
           when: mariadb_server_cnf.keys() | ansible.builtin.length >= 3
 
         - name: "Check that the fourth section name in /etc/mysql/mariadb.conf.d/50-server.cnf match that in mariadb_config"  # noqa: jinja[spacing]
@@ -190,6 +197,11 @@
               {% else -%}
               but that is not defined.
               {%- endif -%}
+              The section names required in the Ansible configuration are
+              {{ mariadb_server_cnf.keys()
+              | ansible.builtin.map('ansible.builtin.regex_replace', '^', mariadb_section_start)
+              | ansible.builtin.map('ansible.builtin.regex_replace', '$', mariadb_section_end)
+              | ansible.builtin.join(' ') }}
           when: mariadb_server_cnf.keys() | ansible.builtin.length >= 4
 
         - name: "Check that the fifth section name in /etc/mysql/mariadb.conf.d/50-server.cnf match that in mariadb_config"  # noqa: jinja[spacing]
@@ -208,6 +220,11 @@
               {% else -%}
               but that is not defined.
               {%- endif -%}
+              The section names required in the Ansible configuration are
+              {{ mariadb_server_cnf.keys()
+              | ansible.builtin.map('ansible.builtin.regex_replace', '^', mariadb_section_start)
+              | ansible.builtin.map('ansible.builtin.regex_replace', '$', mariadb_section_end)
+              | ansible.builtin.join(' ') }}
           when: mariadb_server_cnf.keys() | ansible.builtin.length >= 5
 
         - name: "Check that the sixth section name in /etc/mysql/mariadb.conf.d/50-server.cnf match that in mariadb_config"  # noqa: jinja[spacing]
@@ -226,6 +243,11 @@
               {% else -%}
               but that is not defined.
               {%- endif -%}
+              The section names required in the Ansible configuration are
+              {{ mariadb_server_cnf.keys()
+              | ansible.builtin.map('ansible.builtin.regex_replace', '^', mariadb_section_start)
+              | ansible.builtin.map('ansible.builtin.regex_replace', '$', mariadb_section_end)
+              | ansible.builtin.join(' ') }}
           when: mariadb_server_cnf.keys() | ansible.builtin.length >= 6
 
         - name: "Check that the seventh section name in /etc/mysql/mariadb.conf.d/50-server.cnf match that in mariadb_config"  # noqa: jinja[spacing]
@@ -244,6 +266,11 @@
               {% else -%}
               but that is not defined.
               {%- endif -%}
+              The section names required in the Ansible configuration are
+              {{ mariadb_server_cnf.keys()
+              | ansible.builtin.map('ansible.builtin.regex_replace', '^', mariadb_section_start)
+              | ansible.builtin.map('ansible.builtin.regex_replace', '$', mariadb_section_end)
+              | ansible.builtin.join(' ') }}
           when: mariadb_server_cnf.keys() | ansible.builtin.length >= 7
 
       when:

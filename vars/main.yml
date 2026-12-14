@@ -37,6 +37,10 @@ mariadb_regex:
   systemd_path: "^{{ mariadb_systemd_units_file_path_prefix | ansible.builtin.regex_escape }}"
   distros: "^({{ mariadb_mysqltuner_versions | community.general.json_query('[].distro') | join('|') }})$"
 
+# Brackets for section names
+mariadb_section_start: '['
+mariadb_section_end: ']'
+
 # MySQLTuner distro versions
 # https://packages.debian.org/trixie/mysqltuner
 # https://packages.ubuntu.com/noble/mysqltuner
